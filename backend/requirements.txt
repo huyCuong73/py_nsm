@@ -1,0 +1,22 @@
+# Core
+scapy==2.6.1
+pyyaml==6.0.2
+
+# CLI
+rich==13.9.4
+click==8.1.7
+
+# Intelligence
+geoip2==4.8.1
+requests==2.32.3
+
+# Web Dashboard (Backend)
+fastapi==0.115.6
+uvicorn==0.34.0
+websockets==14.1
+
+# Reporting
+jinja2==3.1.4
+
+# Testing
+pytest==8.3.4

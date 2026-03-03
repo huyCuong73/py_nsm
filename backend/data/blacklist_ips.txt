@@ -1,0 +1,7 @@
+# Blacklisted IPs
+# Source: Manual / abuse.ch / AbuseIPDB
+# Format: One IP per line, lines starting with # are comments
+#
+# Thêm IP độc hại vào đây, ví dụ:
+# 203.0.113.100
+# 198.51.100.50

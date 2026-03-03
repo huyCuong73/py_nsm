@@ -1,0 +1,7 @@
+# Blacklisted Domains
+# Source: Manual / abuse.ch / PhishTank
+# Format: One domain per line, lines starting with # are comments
+#
+# Thêm domain độc hại vào đây, ví dụ:
+# malware-site.com
+# phishing-example.net

@@ -1,0 +1,121 @@
+# ============================================
+# Py_nsm - Detection Rules
+# ============================================
+# Mỗi rule bao gồm:
+#   name        : Tên hiển thị của rule
+#   enabled     : true/false
+#   severity    : low / medium / high / critical
+#   protocol    : tcp / udp / icmp / any
+#   src_ip      : IP nguồn (hoặc "any")
+#   dst_ip      : IP đích (hoặc "any")
+#   src_port    : Port nguồn (hoặc 0 = any)
+#   dst_port    : Port đích (hoặc 0 = any)
+#   threshold   : Số lần match trong window để trigger alert
+#   window      : Cửa sổ thời gian (giây)
+#   payload_contains : Danh sách từ khóa tìm trong payload
+#   description : Mô tả chi tiết
+
+rules:
+  - name: "SSH Brute Force"
+    enabled: true
+    severity: high
+    protocol: tcp
+    src_ip: any
+    dst_ip: any
+    src_port: 0
+    dst_port: 22
+    threshold: 10
+    window: 60
+    payload_contains: []
+    description: "Phát hiện tấn công brute-force SSH (>10 kết nối/phút)"
+
+  - name: "FTP Cleartext Login"
+    enabled: true
+    severity: medium
+    protocol: tcp
+    src_ip: any
+    dst_ip: any
+    src_port: 0
+    dst_port: 21
+    threshold: 1
+    window: 0
+    payload_contains: ["USER ", "PASS "]
+    description: "Phát hiện thông tin đăng nhập FTP truyền dạng rõ"
+
+  - name: "Telnet Cleartext"
+    enabled: true
+    severity: medium
+    protocol: tcp
+    src_ip: any
+    dst_ip: any
+    src_port: 0
+    dst_port: 23
+    threshold: 1
+    window: 0
+    payload_contains: ["login:", "password:"]
+    description: "Phát hiện phiên Telnet không mã hóa"
+
+  - name: "HTTP Credential Leak"
+    enabled: true
+    severity: high
+    protocol: tcp
+    src_ip: any
+    dst_ip: any
+    src_port: 0
+    dst_port: 80
+    threshold: 1
+    window: 0
+    payload_contains: ["password=", "passwd=", "pwd=", "user=", "username="]
+    description: "Phát hiện thông tin xác thực truyền qua HTTP không mã hóa"
+
+  - name: "DNS Zone Transfer"
+    enabled: true
+    severity: critical
+    protocol: tcp
+    src_ip: any
+    dst_ip: any
+    src_port: 0
+    dst_port: 53
+    threshold: 1
+    window: 0
+    payload_contains: []
+    description: "Phát hiện yêu cầu DNS Zone Transfer (AXFR) qua TCP"
+
+  - name: "ICMP Tunnel Suspected"
+    enabled: true
+    severity: medium
+    protocol: icmp
+    src_ip: any
+    dst_ip: any
+    src_port: 0
+    dst_port: 0
+    threshold: 50
+    window: 60
+    payload_contains: []
+    description: "Phát hiện lưu lượng ICMP bất thường (nghi ngờ ICMP tunneling)"
+
+  - name: "JSON-RPC Flood"
+    enabled: true
+    severity: high
+    protocol: tcp
+    src_ip: any
+    dst_ip: any
+    src_port: 0
+    dst_port: 8545
+    threshold: 50
+    window: 60
+    payload_contains: []
+    description: "Phát hiện flood request vào cổng JSON-RPC"
+
+  - name: "P2P Port Flood (CometBFT)"
+    enabled: true
+    severity: high
+    protocol: tcp
+    src_ip: any
+    dst_ip: any
+    src_port: 0
+    dst_port: 26656
+    threshold: 100
+    window: 60
+    payload_contains: []
+    description: "Phát hiện flood kết nối vào cổng P2P CometBFT"

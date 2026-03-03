@@ -1,0 +1,53 @@
+# ============================================
+# Py_nsm - Network Security Monitor
+# Configuration File
+# ============================================
+
+capture:
+  interface: ""          # Để trống = tự động chọn interface mặc định
+  bpf_filter: ""         # BPF filter string (vd: "tcp port 80")
+  timeout: 0             # 0 = chạy liên tục
+  promisc: true          # Bật promiscuous mode
+  snap_length: 65535     # Số byte tối đa mỗi gói tin
+
+output:
+  pcap_dir: "captures"           # Thư mục lưu file .pcap
+  auto_save_pcap: true           # Tự động lưu pcap khi dừng
+  max_packets_display: 500       # Số gói tin tối đa hiển thị trên CLI
+
+alerts:
+  log_file: "logs/alerts.log"    # File log cảnh báo
+  console: true                  # Hiển thị cảnh báo trên console
+  telegram:
+    enabled: false
+    bot_token: ""
+    chat_id: ""
+
+thresholds:
+  syn_flood:
+    max_syn_per_second: 100      # Số SYN/giây để trigger cảnh báo
+    window_seconds: 10           # Cửa sổ thời gian theo dõi
+  port_scan:
+    max_ports_per_minute: 20     # Số port khác nhau từ 1 IP
+    window_seconds: 60
+  arp_spoof:
+    check_interval: 5            # Kiểm tra ARP table mỗi N giây
+  dns_anomaly:
+    max_subdomain_length: 50     # Cảnh báo subdomain dài bất thường
+    max_queries_per_minute: 100  # Số query DNS/phút từ 1 IP
+  data_exfiltration:
+    max_bytes_per_minute: 10485760  # 10MB/phút outbound
+
+intelligence:
+  blacklist:
+    ip_file: "data/blacklist_ips.txt"
+    domain_file: "data/blacklist_domains.txt"
+  geoip:
+    enabled: false
+    database: "data/GeoLite2-Country.mmdb"
+    suspicious_countries: []
+
+web_dashboard:
+  enabled: false
+  host: "127.0.0.1"
+  port: 8000
